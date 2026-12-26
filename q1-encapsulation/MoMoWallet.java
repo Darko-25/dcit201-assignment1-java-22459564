@@ -42,4 +42,13 @@ public class MoMoWallet {
     public int getTransactionCount() {
         return transactionCount;
     }
+
+    public boolean deposit(double amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        balance += amount;
+        transactionCount++;
+        return true;
+    }
 }
