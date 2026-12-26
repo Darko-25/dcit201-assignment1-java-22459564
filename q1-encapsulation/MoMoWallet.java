@@ -70,17 +70,28 @@ public class MoMoWallet {
         transactionCount++;
         return true;
     }
+
     public boolean transfer(MoMoWallet to, double amount, String pin) {
-    if (to == null) {
-        return false;
+        if (to == null) {
+            return false;
+        }
+        if (to == this) {
+            return false;
+        }
+        if (!withdraw(amount, pin)) {
+            return false;
+        }
+        to.deposit(amount);
+        return true;
     }
-    if (to == this) {
-        return false;
-    }
-    if (!withdraw(amount, pin)) {
-        return false;
-    }
-    to.deposit(amount);
-    return true;
+    public boolean changePin(String oldPin, String newPin) {
+        if (!this.pin.equals(oldPin)) {
+            return false;
+        }
+        if (!newPin.matches("\\d{4}")) {
+            return false;
+        }
+        this.pin = newPin;
+        return true;
     }
 }
