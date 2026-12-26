@@ -52,8 +52,8 @@ public class MoMoWallet {
         return true;
     }
 
-    public boolean withdraw(double amount, String enteredPin) {
-        if (!this.pin.equals(enteredPin)) {
+    public boolean withdraw(double amount, String Pin) {
+        if (!this.pin.equals(Pin)) {
             return false;
         }
         if (amount <= 0) {
@@ -69,5 +69,18 @@ public class MoMoWallet {
         withdrawnToday += amount;
         transactionCount++;
         return true;
+    }
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+    if (to == null) {
+        return false;
+    }
+    if (to == this) {
+        return false;
+    }
+    if (!withdraw(amount, pin)) {
+        return false;
+    }
+    to.deposit(amount);
+    return true;
     }
 }
