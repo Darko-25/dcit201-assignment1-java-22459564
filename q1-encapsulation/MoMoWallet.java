@@ -84,6 +84,7 @@ public class MoMoWallet {
         to.deposit(amount);
         return true;
     }
+
     public boolean changePin(String oldPin, String newPin) {
         if (!this.pin.equals(oldPin)) {
             return false;
@@ -94,4 +95,9 @@ public class MoMoWallet {
         this.pin = newPin;
         return true;
     }
+
+    public String getMaskedPhone() {
+        return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+    }
+
 }
