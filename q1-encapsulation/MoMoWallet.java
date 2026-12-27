@@ -99,5 +99,8 @@ public class MoMoWallet {
     public String getMaskedPhone() {
         return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
     }
-
+ @Override
+    public String toString() {
+        return String.format("%s (%s): GHS %.2f", ownerName, getMaskedPhone(), balance);
+    }
 }
